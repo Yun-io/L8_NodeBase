@@ -1,12 +1,13 @@
 const bcrypt = require('bcrypt');
 
 async function hashPasswords() {
-    const passwords = Array(13).fill('SuperSecretPass'); 
-    console.log('Начинаем шифрование 13 паролей одновременно...');
+    const passwords = Array(10).fill('SuperSecretPass'); 
+    console.log('Начинаем шифрование 10 паролей');
     
     const startTotal = Date.now();
 
-    const promises = passwords.map(async (pass, index) => {
+    const promises = passwords.map(async (pass, index) => 
+    {
         const start = Date.now();
         await bcrypt.hash(pass, 10); 
         const end = Date.now();

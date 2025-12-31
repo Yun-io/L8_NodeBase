@@ -2,8 +2,9 @@ const os = require('os');
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '../.env') });
 
-function showOSInfo() {
-    console.log('=== Информация о системе ===');
+function showOSInfo() 
+{
+    console.log('Информация о системе');
     console.log('Платформа:', os.platform());
     console.log('Свободная память:', (os.freemem() / 1024 / 1024).toFixed(2), 'MB');
     console.log('Главная папка:', os.homedir());
@@ -11,7 +12,8 @@ function showOSInfo() {
     console.log('Сетевые интерфейсы:', Object.keys(os.networkInterfaces()));
 }
 
-function hasEnoughMemory() {
+function hasEnoughMemory() 
+{
     const totalMemGB = os.totalmem() / 1024 / 1024 / 1024; 
     const freeMemGB = os.freemem() / 1024 / 1024 / 1024;   
     
@@ -21,7 +23,8 @@ function hasEnoughMemory() {
     return freeMemGB > 4;
 }
 
-function run() {
+function run()
+{
     const mode = process.env.MODE;
     console.log(`Текущий режим (из .env): ${mode}`);
 
@@ -30,7 +33,7 @@ function run() {
         const check = hasEnoughMemory();
         console.log('Свободно больше 4 ГБ?', check);
     } else {
-        console.log('Доступ ЗАПРЕЩЕН. Проверь .env');
+        console.log('Доступ запрещен. Проверь .env');
     }
 }
 
